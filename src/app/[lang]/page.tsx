@@ -47,7 +47,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <main id="main" tabIndex={-1} className="outline-none">
         <section className="flex min-h-[62dvh] flex-col justify-center py-14 sm:py-20">
           <h1 className="text-[clamp(3rem,19vw,10.5rem)] font-extrabold leading-[0.86] tracking-[-0.045em] text-neon-green">
-            Danilo
+            Danilo{" "}
             <br />
             Ilguisonis
           </h1>
