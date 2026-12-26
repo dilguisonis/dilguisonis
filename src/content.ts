@@ -123,15 +123,6 @@ export const PROJECTS: Project[] = [
     tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Zustand"],
   },
   {
-    name: "Trevisan Maderas",
-    status: "live",
-    description: {
-      es: "Página y gestor de contenidos para una distribuidora mayorista de maderas, con panel de administración que quita el fondo de las fotos de producto con IA.",
-      en: "Landing page and CMS for a wholesale wood distributor, with an admin dashboard that removes product photo backgrounds using AI.",
-    },
-    tags: ["Next.js", "Supabase", "TypeScript", "Tailwind CSS"],
-  },
-  {
     name: "Proof of Useful Work",
     status: "research",
     description: {
@@ -150,6 +141,31 @@ export const PROJECTS: Project[] = [
     tags: ["Python", "Random Forest"],
   },
 ];
+
+export const TREVISAN = {
+  name: "Trevisan Maderas",
+  link: "https://www.trevisanmaderas.com",
+  image: "/projects/trevisan-home.jpg",
+  description: {
+    es: "El sitio de una maderera mayorista de San Martín, Buenos Aires, con más de 40 años en el rubro. Hice la página y el panel con el que el cliente la mantiene al día sin tocar código.",
+    en: "The website of a wholesale timber supplier in San Martín, Buenos Aires, with over 40 years in the trade. I built the site and the admin panel the client uses to keep it up to date without touching code.",
+  },
+  items: {
+    es: [
+      "Catálogo de productos y servicios, con buscador y galería de fotos.",
+      "Panel para cargar productos, servicios, fotos y textos, con asistentes paso a paso.",
+      "Consultas por WhatsApp, con un aviso previo que aclara qué se vende y qué no.",
+      "Mejoras de velocidad y de posicionamiento en buscadores.",
+    ],
+    en: [
+      "Product and service catalog with search and photo gallery.",
+      "Admin panel for products, services, photos and copy, with step-by-step wizards.",
+      "WhatsApp inquiries, with a notice first that explains what is and isn't sold.",
+      "Speed and search engine optimization.",
+    ],
+  },
+  stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
+};
 
 export interface Job {
   company: string;

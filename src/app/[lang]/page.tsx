@@ -10,6 +10,7 @@ import {
   SKILLS,
   SPOKEN,
   STATUS,
+  TREVISAN,
   UI,
   type Project,
 } from "@/content";
@@ -65,6 +66,30 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           </div>
         </section>
 
+        <section id="trevisan" aria-labelledby="trevisan-title" className="py-14 sm:py-20">
+          <SectionTitle id="trevisan-title">{TREVISAN.name}</SectionTitle>
+          <p className="mt-6 max-w-[58ch] text-xl leading-snug sm:text-2xl">{TREVISAN.description[lang]}</p>
+          <div className="mt-10 grid gap-6 lg:grid-cols-[2fr_1fr] lg:gap-12">
+            <Image
+              src={TREVISAN.image}
+              alt={`${t.screenshot} ${TREVISAN.name}`}
+              width={1600}
+              height={900}
+              sizes="(min-width: 1024px) 720px, 100vw"
+              className="aspect-video w-full border border-text-muted object-cover"
+            />
+            <div>
+              <ul className="list-disc space-y-2 pl-5 marker:text-neon-green">
+                {TREVISAN.items[lang].map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <p className="mt-4 text-text-secondary">{TREVISAN.stack.join(", ")}</p>
+              <VisitLink href={TREVISAN.link} lang={lang} />
+            </div>
+          </div>
+        </section>
+
         <section id="projects" aria-labelledby="projects-title" className="py-14 sm:py-20">
           <SectionTitle id="projects-title">{t.projects}</SectionTitle>
           <div className="mt-10 space-y-16 sm:space-y-24">
@@ -75,7 +100,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               </article>
             ))}
           </div>
-          <div className="mt-16 grid gap-x-12 gap-y-12 sm:mt-24 md:grid-cols-2">
+          <div className="mt-16 grid gap-x-12 gap-y-12 sm:mt-24 md:grid-cols-2 lg:grid-cols-3">
             {others.map((project) => (
               <article key={project.name}>
                 <ProjectText project={project} lang={lang} />
@@ -214,15 +239,19 @@ function ProjectText({ project, lang }: { project: Project; lang: Lang }) {
       {project.status && <p className="text-neon-green">{STATUS[project.status][lang]}</p>}
       <p className="mt-3 max-w-[62ch]">{project.description[lang]}</p>
       <p className="mt-3 text-text-secondary">{project.tags.join(", ")}</p>
-      {project.link && (
-        <a
-          href={project.link}
-          className="mt-3 inline-block py-2 font-semibold text-neon-green underline underline-offset-4 hover:text-text-primary"
-        >
-          {UI[lang].visit} {new URL(project.link).host}
-        </a>
-      )}
+      {project.link && <VisitLink href={project.link} lang={lang} />}
     </div>
+  );
+}
+
+function VisitLink({ href, lang }: { href: string; lang: Lang }) {
+  return (
+    <a
+      href={href}
+      className="mt-3 inline-block py-2 font-semibold text-neon-green underline underline-offset-4 hover:text-text-primary"
+    >
+      {UI[lang].visit} {new URL(href).host.replace("www.", "")}
+    </a>
   );
 }
 
